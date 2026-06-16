@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NexChat - Join the Conversation</title>
+<meta name="description" content="NexChat — Seamless real-time communication for high-performance teams. Join a room and start chatting instantly."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-primary": "#1000a9",
+          "on-error": "#690005",
+          "tertiary-fixed-dim": "#ffb783",
+          "on-secondary-fixed-variant": "#3c475a",
+          "error": "#ffb4ab",
+          "primary": "#c0c1ff",
+          "surface": "#13131b",
+          "inverse-on-surface": "#303038",
+          "primary-fixed": "#e1e0ff",
+          "tertiary-fixed": "#ffdcc5",
+          "background": "#0f172a",
+          "on-background": "#e4e1ed",
+          "surface-dim": "#13131b",
+          "on-error-container": "#ffdad6",
+          "secondary": "#bcc7de",
+          "on-secondary-fixed": "#111c2d",
+          "on-tertiary-container": "#452000",
+          "on-secondary": "#263143",
+          "surface-variant": "#34343d",
+          "on-surface": "#e4e1ed",
+          "surface-container-highest": "#34343d",
+          "surface-container-lowest": "#0d0d15",
+          "secondary-fixed-dim": "#bcc7de",
+          "on-primary-container": "#0d0096",
+          "surface-bright": "#393841",
+          "surface-tint": "#c0c1ff",
+          "tertiary": "#ffb783",
+          "tertiary-container": "#d97721",
+          "on-tertiary": "#4f2500",
+          "primary-fixed-dim": "#c0c1ff",
+          "secondary-fixed": "#d8e3fb",
+          "surface-container-low": "#1b1b23",
+          "secondary-container": "#3e495d",
+          "surface-container-high": "#292932",
+          "surface-container": "#1e293b",
+          "on-primary-fixed": "#07006c",
+          "primary-container": "#8083ff",
+          "on-secondary-container": "#aeb9d0",
+          "on-primary-fixed-variant": "#2f2ebe",
+          "inverse-surface": "#e4e1ed",
+          "error-container": "#93000a",
+          "on-surface-variant": "#c7c4d7",
+          "outline-variant": "#334155",
+          "outline": "#475569",
+          "on-tertiary-fixed": "#301400",
+          "on-tertiary-fixed-variant": "#703700",
+          "inverse-primary": "#494bd6",
+          "brand-indigo": "#6366f1"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"
+        },
+        "spacing": {
+          "md": "16px", "gutter": "16px", "sm": "8px", "base": "4px",
+          "xs": "4px", "lg": "24px", "sidebar-width": "280px", "xl": "32px"
+        },
+        "fontFamily": {
+          "body-sm": ["Inter"], "code-sm": ["JetBrains Mono"], "title-md": ["Inter"],
+          "display-lg": ["Inter"], "label-md": ["Inter"], "body-md": ["Inter"], "display-sm": ["Inter"]
+        },
+        "fontSize": {
+          "body-sm":   ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "code-sm":   ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "title-md":  ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+          "display-lg":["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "label-md":  ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+          "body-md":   ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "display-sm":["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; background-color: #0f172a; }
+  .glass-effect { backdrop-filter: blur(8px); background-color: rgba(30, 41, 59, 0.8); }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+  .custom-shadow { box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3), 0 8px 10px -6px rgba(0,0,0,0.3); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner { animation: spin 0.8s linear infinite; }
+  .border-error { border-color: #ffb4ab !important; box-shadow: 0 0 0 1px #ffb4ab; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px);} to { opacity:1; transform:translateY(0);} }
+  .fade-in { animation: fadeIn 0.4s ease forwards; }
+</style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col items-center justify-center p-md">
+
+<!-- Atmospheric background -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+  <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-indigo opacity-5 rounded-full blur-[100px]"></div>
+  <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-primary opacity-10 rounded-full blur-[100px]"></div>
+</div>
+
+<main class="relative w-full max-w-md fade-in">
+  <!-- Card -->
+  <div class="bg-surface-container border border-outline-variant rounded-xl p-xl custom-shadow flex flex-col items-center gap-lg">
+
+    <!-- Identity Header -->
+    <header class="flex flex-col items-center gap-sm">
+      <div class="w-16 h-16 rounded-xl bg-primary-container flex items-center justify-center mb-sm shadow-lg">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="8" fill="#6366f1"/>
+          <path d="M12 12H28V24H18L12 30V12Z" fill="white" fill-opacity="0.2"/>
+          <path d="M20 12L14 28H20L18 32L26 18H20L22 12H20Z" fill="white"/>
+        </svg>
+      </div>
+      <h1 class="font-display-sm text-display-sm font-bold tracking-tight text-on-surface">NexChat</h1>
+      <p class="font-body-sm text-body-sm text-on-surface-variant text-center px-md">
+        Seamless real-time communication for high-performance teams.
+      </p>
+    </header>
+
+    <!-- Error Banner (hidden by default) -->
+    <div id="error-banner" class="hidden w-full bg-error-container border border-error/30 text-on-error-container text-body-sm rounded-lg px-md py-sm flex items-center gap-sm">
+      <span class="material-symbols-outlined text-[18px]">error</span>
+      <span id="error-text">Something went wrong.</span>
+    </div>
+
+    <!-- Form -->
+    <form id="join-form" class="w-full flex flex-col gap-md" onsubmit="return false;">
+
+      <!-- Username -->
+      <div class="flex flex-col gap-xs">
+        <label class="font-label-md text-label-md text-on-surface-variant px-1 uppercase tracking-wider" for="username">Username</label>
+        <div class="relative group">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-brand-indigo transition-colors">person</span>
+          <input
+            id="username"
+            class="w-full pl-10 pr-md py-3 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none focus:border-brand-indigo focus:ring-1 focus:ring-brand-indigo transition-all placeholder:text-outline"
+            placeholder="Enter your username"
+            type="text"
+            maxlength="32"
+            autocomplete="off"
+          />
+        </div>
+        <p id="username-error" class="hidden text-label-md text-error px-1">Username is required.</p>
+      </div>
+
+      <!-- Room Name -->
+      <div class="flex flex-col gap-xs">
+        <label class="font-label-md text-label-md text-on-surface-variant px-1 uppercase tracking-wider" for="room-input">Room Name</label>
+        <div class="relative group">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-brand-indigo transition-colors">hub</span>
+          <input
+            id="room-input"
+            class="w-full pl-10 pr-md py-3 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none focus:border-brand-indigo focus:ring-1 focus:ring-brand-indigo transition-all placeholder:text-outline"
+            placeholder="e.g. general, engineering…"
+            type="text"
+            maxlength="64"
+            autocomplete="off"
+          />
+        </div>
+        <p id="room-error" class="hidden text-label-md text-error px-1">Room name is required.</p>
+      </div>
+
+      <!-- Available Rooms -->
+      <div id="rooms-section" class="hidden flex flex-col gap-xs">
+        <p class="font-label-md text-label-md text-on-surface-variant px-1 uppercase tracking-wider">Or pick an active room</p>
+        <div id="rooms-list" class="flex flex-wrap gap-sm"></div>
+      </div>
+
+      <!-- Join Button -->
+      <button
+        id="join-btn"
+        type="submit"
+        class="w-full flex items-center justify-center gap-sm py-3 bg-primary-container text-on-primary-container font-semibold rounded-lg hover:opacity-90 active:scale-95 transition-all mt-sm"
+      >
+        <span id="btn-icon" class="material-symbols-outlined">login</span>
+        <span id="btn-text">Join Room</span>
+        <!-- Spinner (hidden by default) -->
+        <svg id="spinner" class="hidden spinner w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+          <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+    </form>
+
+    <!-- Footer note -->
+    <p class="text-label-md text-on-surface-variant/50 text-center">
+      No account needed · Just pick a name and start chatting
+    </p>
+  </div>
+</main>
+
+<script>
+  const API_BASE = '';
+  const WS_BASE  = (location.protocol === 'https:' ? 'wss' : 'ws') + '://' + location.host;
+
+  const joinBtn     = document.getElementById('join-btn');
+  const btnIcon     = document.getElementById('btn-icon');
+  const btnText     = document.getElementById('btn-text');
+  const spinner     = document.getElementById('spinner');
+  const usernameEl  = document.getElementById('username');
+  const roomEl      = document.getElementById('room-input');
+  const usernameErr = document.getElementById('username-error');
+  const roomErr     = document.getElementById('room-error');
+  const errorBanner = document.getElementById('error-banner');
+  const errorText   = document.getElementById('error-text');
+  const roomsSection= document.getElementById('rooms-section');
+  const roomsList   = document.getElementById('rooms-list');
+
+  // ── Load available rooms ──────────────────────────────────────────────────
+  async function loadRooms() {
+    try {
+      const res = await fetch(`${API_BASE}/rooms`);
+      if (!res.ok) return;
+      const rooms = await res.json();
+      if (!rooms.length) return;
+
+      roomsSection.classList.remove('hidden');
+      roomsList.innerHTML = '';
+      rooms.forEach(r => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className =
+          'flex items-center gap-xs px-md py-xs bg-surface-variant text-on-surface-variant border border-outline-variant rounded-full text-body-sm hover:bg-primary-container hover:text-on-primary-container hover:border-primary/40 transition-all active:scale-95';
+        chip.innerHTML = `
+          <span class="material-symbols-outlined text-[14px]">tag</span>
+          <span>${r.name}</span>
+          <span class="text-label-md opacity-60">${r.user_count} online</span>
+        `;
+        chip.addEventListener('click', () => { roomEl.value = r.name; });
+        roomsList.appendChild(chip);
+      });
+    } catch (_) { /* server not yet reachable */ }
+  }
+  loadRooms();
+
+  // ── Validation ────────────────────────────────────────────────────────────
+  function clearErrors() {
+    usernameErr.classList.add('hidden');
+    roomErr.classList.add('hidden');
+    errorBanner.classList.add('hidden');
+    usernameEl.classList.remove('border-error');
+    roomEl.classList.remove('border-error');
+  }
+
+  function showError(msg) {
+    errorText.textContent = msg;
+    errorBanner.classList.remove('hidden');
+    errorBanner.classList.add('flex');
+  }
+
+  function validate() {
+    let ok = true;
+    if (!usernameEl.value.trim()) {
+      usernameErr.classList.remove('hidden');
+      usernameEl.classList.add('border-error');
+      ok = false;
+    }
+    if (!roomEl.value.trim()) {
+      roomErr.classList.remove('hidden');
+      roomEl.classList.add('border-error');
+      ok = false;
+    }
+    return ok;
+  }
+
+  // ── Spinner helpers ───────────────────────────────────────────────────────
+  function setLoading(on) {
+    joinBtn.disabled = on;
+    btnIcon.classList.toggle('hidden', on);
+    spinner.classList.toggle('hidden', !on);
+    btnText.textContent = on ? 'Connecting…' : 'Join Room';
+  }
+
+  // ── Join logic ────────────────────────────────────────────────────────────
+  async function attemptJoin() {
+    clearErrors();
+    if (!validate()) return;
+
+    const username = usernameEl.value.trim();
+    const room     = roomEl.value.trim();
+
+    setLoading(true);
+
+    // Probe WebSocket connection first
+    const wsUrl = `${WS_BASE}/ws/${encodeURIComponent(room)}/${encodeURIComponent(username)}`;
+    let ws;
+    try {
+      ws = new WebSocket(wsUrl);
+      await new Promise((resolve, reject) => {
+        ws.onopen  = resolve;
+        ws.onerror = () => reject(new Error('Cannot connect to server. Is it running?'));
+        setTimeout(() => reject(new Error('Connection timed out after 5s.')), 5000);
+      });
+      // Immediately close this probe; chat.html will open its own connection
+      ws.close();
+    } catch (err) {
+      setLoading(false);
+      showError(err.message);
+      return;
+    }
+
+    // Redirect to chat.html with params
+    const params = new URLSearchParams({ username, room });
+    window.location.href = `chat.html?${params.toString()}`;
+  }
+
+  joinBtn.addEventListener('click', attemptJoin);
+  document.getElementById('join-form').addEventListener('keydown', e => {
+    if (e.key === 'Enter') attemptJoin();
+  });
+
+  // Clear errors on input
+  usernameEl.addEventListener('input', clearErrors);
+  roomEl.addEventListener('input', clearErrors);
+</script>
+</body>
+</html>
